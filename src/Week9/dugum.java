@@ -60,4 +60,81 @@ public class dugum {
             return recArama(kok.sag, arananKey);
         }
     }
+    void onceGezinti(dugum kok){
+        if(kok==null){
+            return;
+        }
+        System.out.println(kok.key+ " ");
+        onceGezinti(kok.sol);
+        onceGezinti(kok.sag);
+    }
+    void araGezinme(dugum kok){
+        if(kok==null)
+            return;
+        araGezinme(kok.sol);
+        System.out.println(kok.key+" ");
+        araGezinme(kok.sag);
+    }
+    void sonraGezinti(dugum kok){
+        if(kok==null)
+            return;
+        sonraGezinti(kok.sol);
+        sonraGezinti(kok.sag);
+        System.out.println(kok.key+" ");
+    }
+    dugum minBul(dugum kok) {
+
+        if (kok.sol == null) {
+            return kok;
+        }
+
+        return minBul(kok.sol);
+    }
+
+    dugum recSilme(dugum kok, int silinenKey) {
+
+        // Silinecek düğüm bulunamadı
+        if (kok == null) {
+            return null;
+        }
+
+        if (silinenKey < kok.key) {
+            // Sol alt ağaca git
+            kok.sol = recSilme(kok.sol, silinenKey);
+        }
+        else if (silinenKey > kok.key) {
+            // Sağ alt ağaca git
+            kok.sag = recSilme(kok.sag, silinenKey);
+        }
+        else {
+            // Silinecek düğüm bulundu
+
+            // Durum 1: Çocuğu yok
+            if (kok.sol == null && kok.sag == null) {
+                return null;
+            }
+
+            // Durum 2: Sadece sağ çocuğu var
+            if (kok.sol == null) {
+                return kok.sag;
+            }
+
+            // Durum 2: Sadece sol çocuğu var
+            if (kok.sag == null) {
+                return kok.sol;
+            }
+
+            // Durum 3: İki çocuğu var
+            dugum min = minBul(kok.sag);
+
+            kok.key = min.key;
+            kok.ad = min.ad;
+            kok.soyAd = min.soyAd;
+
+            // Eski minimum düğümü sil
+            kok.sag = recSilme(kok.sag, min.key);
+        }
+
+        return kok;
+    }
 }

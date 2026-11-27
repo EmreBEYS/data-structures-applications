@@ -19,5 +19,11 @@ public class anasinif {
             } else {
                 System.out.println("Öğrenci bulunamadı.");
             }
+            System.out.println("============Once Gezinti================");
+            kok.onceGezinti(kok);
+            System.out.println("==============Sonra Gezinti==============");
+            kok.sonraGezinti(kok);
+            System.out.println("=========Ara Gezinme===================");
+            kok.araGezinme(kok);
         }
 }
