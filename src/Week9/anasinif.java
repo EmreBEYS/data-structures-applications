@@ -1,20 +1,23 @@
 package Week9;
 
 public class anasinif {
-    public static void main(String[] args){
-        dugum kok=new dugum(50,"ali","Cengiz");
-        dugum dg2=new dugum(7,"Adnan","Ersan");
-        dugum dg3=new dugum(70,"Erhan","Ersan");
-        dugum dg4=new dugum(90,"Emre","kul");
+        public static void main(String[] args) {
 
+            dugum kok = new dugum(50, "Ali", "Yılmaz");
 
-        kok.recEkle(kok,dg2);
-        kok.recEkle(kok,dg3);
-        kok.recEkle(kok,dg4);
+            kok.recEkle(kok, new dugum(30, "Ahmet", "Kaya"));
+            kok.recEkle(kok, new dugum(70, "Mehmet", "Demir"));
+            kok.recEkle(kok, new dugum(35, "Fatih", "Çelik"));
 
-        System.out.println(kok.key);
-        System.out.println(kok.sol.key);
-        System.out.println(kok.sag.key);
-        System.out.println(dg3.sag.key);
-    }
+            dugum sonuc = kok.recArama(kok, 35);
+
+            if (sonuc != null) {
+                System.out.println("Öğrenci bulundu.");
+                System.out.println("Key: " + sonuc.key);
+                System.out.println("Ad: " + sonuc.ad);
+                System.out.println("Soyad: " + sonuc.soyAd);
+            } else {
+                System.out.println("Öğrenci bulunamadı.");
+            }
+        }
 }
